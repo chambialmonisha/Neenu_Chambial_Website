@@ -380,6 +380,50 @@ dialog button{margin-top:.6rem}
 .gallery figure.scan-host{box-shadow:0 14px 30px -14px rgba(6,51,70,.3),0 0 0 0 rgba(0,240,255,0);transition:box-shadow .6s,transform .6s}
 .gallery figure.scan-host:hover{box-shadow:0 26px 50px -16px rgba(255,43,214,.45),0 0 0 2px rgba(0,240,255,.5)}
 .cert.scan-host{overflow:hidden}
+
+.chip-btn{font:inherit;font-size:.85rem;font-weight:800;color:var(--teal);background:var(--cream);border:1px solid #d3e6e2;padding:.55rem 1.05rem;border-radius:99px;cursor:pointer;transition:all .3s}
+.chip-btn:hover{transform:translateY(-3px);background:var(--teal);color:#fff}
+.chip-btn.on{background:linear-gradient(90deg,#00f0ff,#ff2bd6);color:#063346;border-color:transparent;box-shadow:0 0 18px rgba(0,240,255,.45)}
+.dd{margin-top:1.6rem;position:relative;min-height:230px;background:#fff;border-radius:24px;padding:1.6rem;box-shadow:0 20px 50px -20px rgba(6,51,70,.25);border:1px solid rgba(14,111,134,.12)}
+.dd-panel{display:none}
+.dd-panel.on{display:block;animation:ddIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes ddIn{from{opacity:0;transform:translateY(14px)}}
+.dd-lead{font-family:Fraunces,serif;font-style:italic;color:var(--teal);font-size:1.1rem;margin-bottom:1rem}
+.dd-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.dd-col h4{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+.dd-col ul{list-style:none;display:grid;gap:.6rem}
+.dd-col li{font-size:.92rem;line-height:1.5;padding:.7rem .9rem;border-radius:14px;color:var(--ink)}
+.dd-col.do h4{color:#128c4a}
+.dd-col.do li{background:rgba(141,198,63,.14);border-left:3px solid #8dc63f}
+.dd-col.dont h4{color:#d6267f}
+.dd-col.dont li{background:rgba(255,43,214,.08);border-left:3px solid #ff2bd6}
+.dd-note{margin-top:1rem;font-size:.78rem;color:var(--mute)}
+@media (max-width:560px){.dd-cols{grid-template-columns:1fr}}
+
+/* ===== Dos & Don'ts panel: glassy neon card ===== */
+.dd{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#00f0ff,#ff2bd6,#b6ff3b) border-box;border:2px solid transparent;border-radius:28px;padding:2rem 2rem 1.6rem;box-shadow:0 34px 70px -28px rgba(6,51,70,.4),0 0 50px -12px rgba(0,240,255,.4);overflow:hidden;isolation:isolate}
+.dd::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(255,43,214,.22),transparent 65%);z-index:-1;animation:morph 12s ease-in-out infinite}
+.dd::after{content:"";position:absolute;width:280px;height:280px;left:-110px;bottom:-130px;border-radius:50%;background:radial-gradient(circle,rgba(182,255,59,.22),transparent 65%);z-index:-1}
+.dd-lead{display:inline-block;padding:.5rem 1rem;border-radius:99px;font-style:normal;font-family:Manrope,sans-serif;font-weight:800;font-size:.92rem;color:#063346;background:linear-gradient(90deg,rgba(0,240,255,.18),rgba(255,43,214,.14));border:1px solid rgba(0,240,255,.35);margin-bottom:1.3rem}
+.dd-cols{gap:1.4rem}
+.dd-col{padding:1.2rem;border-radius:22px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
+.dd-col.do{background:linear-gradient(160deg,rgba(141,198,63,.14),rgba(255,255,255,.6))}
+.dd-col.dont{background:linear-gradient(160deg,rgba(255,43,214,.09),rgba(255,255,255,.6))}
+.dd-col h4{display:flex;align-items:center;gap:.5rem;font-size:.9rem;margin-bottom:.9rem}
+.dd-col h4::after{content:"";flex:1;height:2px;border-radius:2px;background:currentColor;opacity:.25}
+.dd-col li{display:flex;gap:.75rem;align-items:flex-start;padding:.8rem 1rem;border:0;background:#fff;box-shadow:0 8px 20px -12px rgba(6,51,70,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.dd-col li:hover{transform:translateX(8px);box-shadow:0 14px 28px -12px rgba(6,51,70,.35)}
+.dd-col li::before{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff;margin-top:.05rem}
+.dd-col.do li::before{content:"✓";background:linear-gradient(135deg,#b6ff3b,#2fb36b);box-shadow:0 0 12px rgba(182,255,59,.7)}
+.dd-col.dont li::before{content:"✕";background:linear-gradient(135deg,#ff2bd6,#ff6a3d);box-shadow:0 0 12px rgba(255,43,214,.6)}
+.dd-col.do li,.dd-col.dont li{border-left:0}
+.dd-col li{animation:liIn .5s cubic-bezier(.2,.8,.2,1) both}
+.dd-col li:nth-child(2){animation-delay:.08s}.dd-col li:nth-child(3){animation-delay:.16s}
+@keyframes liIn{from{opacity:0;transform:translateX(-14px)}}
+.dd-note{display:inline-block;padding:.4rem .8rem;border-radius:99px;background:rgba(6,51,70,.06);margin-top:1.2rem}
+.chip-btn{position:relative;overflow:hidden}
+.chip-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-120%);transition:transform .7s}
+.chip-btn:hover::after{transform:translateX(120%)}
 </style>
 </head>
 <body class="splashing">
@@ -506,7 +550,8 @@ dialog button{margin-top:.6rem}
       <div><b>3</b><small>Specialist courses</small></div>
       <div><b>5</b><small>Core services</small></div>
     </div>
-    <div class="chips reveal d2"><span>Clinical Nutrition</span><span>Diabetes Care</span><span>CKD Nutrition</span><span>Heart Health</span><span>Weight Management</span></div>
+    <div class="chips reveal d2"><button class="chip-btn on" data-i="0">Clinical Nutrition</button><button class="chip-btn" data-i="1">Diabetes Care</button><button class="chip-btn" data-i="2">CKD Nutrition</button><button class="chip-btn" data-i="3">Heart Health</button><button class="chip-btn" data-i="4">Weight Management</button></div>
+    <div class="dd" id="dd"><div class="dd-panel on" data-i="0"><p class="dd-lead">Nutrition care that supports treatment for acute and chronic conditions.</p><div class="dd-cols"><div class="dd-col do"><h4>✓ Do</h4><ul><li>Get a full nutrition assessment before changing your diet</li><li>Follow a plan matched to your latest lab reports</li><li>Keep a simple food and symptom diary to share at reviews</li><li>Eat regular, balanced meals and stay hydrated</li></ul></div><div class="dd-col dont"><h4>✕ Don't</h4><ul><li>Don't self-prescribe supplements or crash diets</li><li>Don't stop prescribed medicines because of a diet change</li><li>Don't rely only on internet protocols for a medical condition</li></ul></div></div></div><div class="dd-panel" data-i="1"><p class="dd-lead">Steady blood sugar through meal balance, timing and activity.</p><div class="dd-cols"><div class="dd-col do"><h4>✓ Do</h4><ul><li>Fill half your plate with vegetables and add pulses or whole grains</li><li>Keep meal timings regular and walk after meals</li><li>Check blood sugar as your doctor advises and log the readings</li></ul></div><div class="dd-col dont"><h4>✕ Don't</h4><ul><li>Don't skip meals or fast without medical advice</li><li>Avoid sugary drinks and fruit juice, even when labelled natural</li><li>Don't change insulin or tablet doses on your own</li></ul></div></div></div><div class="dd-panel" data-i="2"><p class="dd-lead">Protecting kidney function with the right balance of protein, salt and fluid.</p><div class="dd-cols"><div class="dd-col do"><h4>✓ Do</h4><ul><li>Follow your doctor's guidance on protein, sodium, potassium and fluids</li><li>Track salt in packaged and restaurant food</li><li>Share your latest kidney reports at each visit</li></ul></div><div class="dd-col dont"><h4>✕ Don't</h4><ul><li>Don't use salt substitutes or herbal products unless your doctor approves</li><li>Don't overload on protein to 'build strength'</li><li>Don't cut fluids drastically unless you are told to</li></ul></div></div></div><div class="dd-panel" data-i="3"><p class="dd-lead">Lowering heart risk with plant foods, healthy fats and less salt.</p><div class="dd-cols"><div class="dd-col do"><h4>✓ Do</h4><ul><li>Choose vegetables, fruit, whole grains, nuts, legumes and fish</li><li>Cook with small amounts of unsaturated oil</li><li>Stay active most days and limit salt</li></ul></div><div class="dd-col dont"><h4>✕ Don't</h4><ul><li>Don't rely on fried, processed or trans-fat foods</li><li>Don't smoke, and limit alcohol</li><li>Don't skip blood pressure or cholesterol medicines you were prescribed</li></ul></div></div></div><div class="dd-panel" data-i="4"><p class="dd-lead">Sustainable fat loss that you can keep up long term.</p><div class="dd-cols"><div class="dd-col do"><h4>✓ Do</h4><ul><li>Aim for slow, steady loss, around 0.5 kg a week is a common guide</li><li>Include protein and fibre at every meal</li><li>Plan meals ahead and aim for 7 or more hours of sleep</li></ul></div><div class="dd-col dont"><h4>✕ Don't</h4><ul><li>Don't follow extreme diets or skip meals</li><li>Avoid 'detox' and fat-burner products</li><li>Don't judge progress by the scale alone</li></ul></div></div></div><p class="dd-note">General guidance only. Your plan is personalised after a consultation.</p></div>
   </div>
 </section>
 
@@ -865,6 +910,12 @@ document.getElementById('closePrivacy').onclick=()=>pv.close();
   });
   document.querySelectorAll('.about .pic').forEach(el=>el.classList.remove('scan-host'));
 })();
+
+/* Dos and don'ts panel for the five topic chips */
+document.querySelectorAll('.chip-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.chip-btn').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.dd-panel').forEach(p=>p.classList.toggle('on',p.dataset.i===b.dataset.i));
+}));
 </script>
 </body>
 </html>
