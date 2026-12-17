@@ -462,6 +462,26 @@ html,body{max-width:100%;overflow-x:hidden}
   .marquee{font-size:1.05rem}
 }
 @media (max-width:560px){.blob.b1{width:220px;height:220px;top:-60px;right:-80px;opacity:.4}.blob.b2{width:200px;height:200px;opacity:.35}}
+
+/* ===== LEGAL MODAL ===== */
+.legal-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem}
+.legal-links button{font:inherit;font-size:.85rem;color:#bfe3dc;background:none;border:0;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:4px}
+.legal-links button:hover{color:var(--glow)}
+#legalModal{position:fixed;inset:0;z-index:8500;display:none;align-items:center;justify-content:center;padding:4vw;background:rgba(2,26,36,.7);backdrop-filter:blur(6px)}
+#legalModal.open{display:flex;animation:fi .35s}
+#legalModal .box{background:#fff;color:var(--ink);max-width:860px;width:100%;max-height:86vh;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}
+#legalModal .top{display:flex;gap:.5rem;flex-wrap:wrap;padding:1.1rem 1.4rem;border-bottom:1px solid #e3eeeb;align-items:center}
+#legalModal .tab{font:inherit;font-size:.82rem;font-weight:800;padding:.5rem .9rem;border-radius:99px;border:1px solid #d3e6e2;background:var(--cream);color:var(--teal);cursor:pointer}
+#legalModal .tab.on{background:linear-gradient(90deg,#00f0ff,#ff2bd6);color:#063346;border-color:transparent}
+#legalModal .x{margin-left:auto;font:inherit;font-size:1.4rem;background:none;border:0;cursor:pointer;color:var(--deep);line-height:1}
+#legalModal .body{overflow:auto;padding:1.6rem 1.8rem;line-height:1.7;font-size:.95rem}
+#legalModal .body h3{font-size:1.4rem;color:var(--deep);margin-bottom:.8rem}
+#legalModal .body h4{font-size:1rem;color:var(--teal);margin:1.2rem 0 .4rem}
+#legalModal .body p,#legalModal .body li{color:#34515b}
+#legalModal .body ul{padding-left:1.2rem;margin:.3rem 0}
+#legalModal .body .ph{background:rgba(141,198,63,.2);padding:0 .2rem;border-radius:4px;font-weight:700}
+#legalModal .stamp{font-size:.78rem;color:var(--mute);margin-top:1.2rem}
+@media (max-width:560px){#legalModal .body{padding:1.1rem}}
 </style>
 </head>
 <body class="splashing">
@@ -781,7 +801,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div><a href="https://wa.me/919418329917" target="_blank" rel="noopener">WhatsApp +91 94183 29917</a><br><a href="https://www.instagram.com/simmemo_diet_wellness_clinic" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/in/dt-neenu-chambial-diabetes-and-cvd-prevention-of-type-2-diabetes-993956128" target="_blank" rel="noopener">LinkedIn</a></div>
   <div><small>© 2026 Simmemo Diet &amp; Wellness Clinic</small></div>
   <p class="legal"><b>Medical disclaimer:</b> Content on this website is for general information and does not replace individual dietary advice or medical treatment. Please consult a qualified professional before changing your diet or medication. · <a id="openPrivacy">Privacy policy</a></p>
-</footer>
+<div style="width:100%;border-top:1px solid rgba(191,227,220,.2);padding-top:1rem;margin-top:.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center"><small>© 2026 Simmemo Diet &amp; Wellness Clinic. All rights reserved.</small><div class="legal-links"><button data-open="privacy">Privacy Policy</button><button data-open="terms">Terms of Use</button><button data-open="refund">Refund &amp; Cancellation</button><button data-open="disclaimer">Medical Disclaimer</button></div></div></footer>
 
 <a id="waFloat" href="https://wa.me/919418329917" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
 <dialog id="privacy"><h3>Privacy policy</h3>
@@ -966,6 +986,58 @@ document.querySelectorAll('.chip-btn').forEach(b=>b.addEventListener('click',()=
   document.querySelectorAll('.chip-btn').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.dd-panel').forEach(p=>p.classList.toggle('on',p.dataset.i===b.dataset.i));
 }));
+</script>
+<div id="legalModal" role="dialog" aria-modal="true" aria-label="Legal information"><div class="box"><div class="top"><button class="tab on" data-l="privacy">Privacy Policy</button><button class="tab" data-l="terms">Terms of Use</button><button class="tab" data-l="refund">Refund &amp; Cancellation</button><button class="tab" data-l="disclaimer">Medical Disclaimer</button><button class="x" aria-label="Close">×</button></div><div class="body"><div class="lp" data-l="privacy" style="display:block"><h3>Privacy Policy</h3>
+<p>Simmemo Diet &amp; Wellness Clinic ("Simmemo", "we") respects your privacy. This policy explains what personal information we collect through this website and how we use it.</p>
+<h4>1. Information we collect</h4>
+<ul><li>Details you send through the enquiry form: name, phone number, the service you are interested in and any message.</li><li>Messages you send to us on WhatsApp, and the number you message from.</li><li>Basic technical data such as device type and pages visited, used only to keep the website working.</li><li>Health information, only if you choose to share it during a consultation. We do not ask for it on this website.</li></ul>
+<h4>2. How we use it</h4>
+<ul><li>To reply to your enquiry and arrange a consultation.</li><li>To provide diet and nutrition services and keep your clinical records, as required by professional standards.</li><li>To improve the website. We do not sell your personal information.</li></ul>
+<h4>3. Photos and patient privacy</h4>
+<p>Photographs of patients or clinic visits are shown only with written consent. You may ask us to remove any image that shows you.</p>
+<h4>4. Sharing</h4>
+<p>We share information only with service providers needed to run the clinic (for example messaging or hosting providers), or where the law requires it.</p>
+<h4>5. Your rights</h4>
+<p>You may ask to see, correct or delete your personal information by contacting us at <span class="ph">[Email address]</span>. We will respond within a reasonable time.</p>
+<h4>6. Contact</h4>
+<p><span class="ph">[Clinic legal name]</span>, <span class="ph">[Clinic address]</span>, Hamirpur, Himachal Pradesh. Phone +91 94183 29917. Grievance officer: <span class="ph">[Name and email]</span>.</p>
+<p class="stamp">Last updated: <span class="ph">[Date]</span>. This is a starting template; it should be checked by a qualified lawyer before use.</p></div><div class="lp" data-l="terms" style="display:none"><h3>Terms of Use</h3>
+<p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p>
+<h4>1. Information only</h4>
+<p>The content on this website is general information about nutrition and diet. It is not a substitute for medical advice, diagnosis or treatment.</p>
+<h4>2. Services and appointments</h4>
+<p>Consultations, diet plans and home visits are provided by Dt. Neenu Chambial and the Simmemo team, subject to availability. Plans are personalised after a consultation.</p>
+<h4>3. Your responsibilities</h4>
+<ul><li>Give accurate information about your health, medicines and allergies.</li><li>Do not stop or change prescribed medicines because of a diet plan without speaking to your doctor.</li><li>Tell us promptly about any new symptoms, and seek emergency care when needed.</li></ul>
+<h4>4. Intellectual property</h4>
+<p>The name, logo, photographs, text and design on this website belong to Simmemo. You may not copy or reuse them without written permission.</p>
+<h4>5. Limitation of liability</h4>
+<p>To the extent allowed by law, Simmemo is not liable for any loss arising from reliance on the website's general content or from actions taken without professional advice.</p>
+<h4>6. Governing law</h4>
+<p>These terms are governed by the laws of India. Courts at <span class="ph">[City]</span> have jurisdiction.</p>
+<p class="stamp">Last updated: <span class="ph">[Date]</span>. Template only; have a qualified lawyer review before use.</p></div><div class="lp" data-l="refund" style="display:none"><h3>Refund &amp; Cancellation</h3>
+<p>This policy covers consultation fees and diet programme payments made to Simmemo.</p>
+<h4>1. Cancelling an appointment</h4>
+<ul><li>Please give at least <span class="ph">[hours]</span> hours' notice to reschedule or cancel a consultation.</li><li>Late cancellations or missed appointments may be charged.</li></ul>
+<h4>2. Refunds</h4>
+<ul><li>If a consultation is cancelled by the clinic, you will receive a full refund or a new appointment.</li><li>Once a personalised diet plan has been prepared and shared, its fee is generally non-refundable.</li><li>Approved refunds are processed to the original payment method within <span class="ph">[days]</span> working days.</li></ul>
+<h4>3. How to request</h4>
+<p>Message us on WhatsApp at +91 94183 29917 or email <span class="ph">[Email address]</span> with your name, the payment date and the reason.</p>
+<p class="stamp">Last updated: <span class="ph">[Date]</span>. Template only; confirm the final fees and terms with your lawyer or accountant.</p></div><div class="lp" data-l="disclaimer" style="display:none"><h3>Medical Disclaimer</h3>
+<p>Information on this website is for education and general guidance only.</p>
+<ul><li>It does not replace advice from your doctor or other qualified healthcare provider.</li><li>Results vary between people. Stories and photos on the site are not a promise of any result.</li><li>In an emergency, call your local emergency number or go to the nearest hospital immediately.</li><li>Do not start, stop or change any medicine, supplement or diet because of something you read here without first speaking to your doctor.</li></ul>
+<p class="stamp">Last updated: <span class="ph">[Date]</span>.</p></div></div></div></div>
+<script>
+/* Legal modal */
+(function(){
+  const m=document.getElementById('legalModal');
+  const show=k=>{ m.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.l===k)); m.querySelectorAll('.lp').forEach(p=>p.style.display=p.dataset.l===k?'block':'none'); m.querySelector('.body').scrollTop=0; m.classList.add('open'); };
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open)));
+  m.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.l)));
+  m.querySelector('.x').addEventListener('click',()=>m.classList.remove('open'));
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') m.classList.remove('open'); });
+})();
 </script>
 </body>
 </html>
